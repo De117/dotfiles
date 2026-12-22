@@ -35,7 +35,7 @@ alias vi  'nvim'
 alias hd  'hexdump -C'
 alias rf  'readlink -f'
 function wh -d "Like `which`, but dereference links";
-    if which -s $argv;
+    if which $argv >/dev/null;
         readlink -f (which $argv);
     end;
 end
